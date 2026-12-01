@@ -277,9 +277,11 @@ service cloud.firestore {
       }
 
       // Alle übrigen Unterordner (fotos, masse, raum, visualisierungen):
-      // lesen und schreiben nur der Inhaber. Bis 27.11.2026 durfte auch der
-      // zugewiesene Mitarbeiter hier Fotos und Maße pflegen; seitdem trägt er
-      // nur noch seine eigenen Stunden ein (Regel oben bei "stunden").
+      // lesen und schreiben der Inhaber UND der dieser Baustelle zugewiesene
+      // Mitarbeiter (wieder seit 01.12.2026; vom 27. bis 30.11. war es nur der
+      // Inhaber). Alles mit Geld oder Betriebszahlen (angebot, dokumente,
+      // material, kosten, nachtraege, zahlen) bleibt oben beim Inhaber, fremde
+      // Stunden ebenso.
       //
       // ACHTUNG: Firestore verknüpft alle passenden Regeln mit ODER. Diese
       // Sammelregel greift deshalb AUCH auf die oben genannten Sammlungen —
@@ -292,7 +294,7 @@ service cloud.firestore {
       // hier eintragen — sonst greift wieder diese weite Regel.
       match /{unterordner}/{docId} {
         allow read, write: if angemeldet() &&
-          istHandwerkerVon(bid) &&
+          (istHandwerkerVon(bid) || istZugewiesen(bid)) &&
           !(unterordner in eigeneRegeln());
       }
     }

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Testet BerisaBauApp/firestore.rules gegen den lokalen Firestore-Emulator mit echten
-Abfragen (Inhaber und Mitarbeiter). 42 Fälle, angelegt 27.11.2026.
+Abfragen (Inhaber und Mitarbeiter). angelegt 27.11.2026, am 01.12.2026 angepasst (Fotos/Maße wieder für zugewiesene Mitarbeiter).
 
 Emulator starten (Ordner mit firebase.json {"firestore":{"rules":"firestore.rules"},
 "emulators":{"firestore":{"port":8081,"host":"127.0.0.1"},"ui":{"enabled":false}}} und
@@ -128,7 +128,13 @@ lst(EMP, "baustellen/b1", "stunden", "Stunden: ALLE auflisten", False)
 lst(EMP, "baustellen/b1", "stunden", "Stunden des Inhabers abfragen", False, "erstelltVon", OWN)
 get_(EMP, "baustellen/b1/stunden/sEmp", "Eigene Stunden-Zeile lesen", True)
 get_(EMP, "baustellen/b1/stunden/sOwn", "Fremde Stunden-Zeile lesen", False)
-lst(EMP, "baustellen/b1", "fotos", "Fotos auflisten", False)
+lst(EMP, "baustellen/b1", "fotos", "Fotos der zugewiesenen Baustelle auflisten", True)
+lst(EMP2, "baustellen/b1", "fotos", "Fotos einer NICHT zugewiesenen Baustelle auflisten", False)
+lst(EMP, "baustellen/b2", "fotos", "Fotos einer fremden Baustelle (b2) auflisten", False)
+lst(EMP, "baustellen/b1", "masse", "Maße der zugewiesenen Baustelle auflisten", True)
+lst(EMP, "baustellen/b1", "angebot", "Angebot (Beträge) auflisten", False)
+lst(EMP, "baustellen/b1", "dokumente", "Dokumente auflisten", False)
+lst(EMP, "baustellen/b1", "nachtraege", "Nachträge auflisten", False)
 lst(EMP, "baustellen/b1", "material", "Material auflisten", False)
 s, a = ruf(EMP, "PATCH", "baustellen/b1/stunden/neu1", felder({"erstelltVon": EMP, "stunden": 7.5, "stundensatzKosten": 30}))
 pruefe("Eigene Stunden eintragen", True, s, str(a)[:120])
@@ -139,7 +145,9 @@ pruefe("Stunden auf NICHT zugewiesener Baustelle eintragen", False, s)
 s, a = ruf(EMP, "PATCH", "baustellen/b1/stunden/sOwn", felder({"erstelltVon": EMP, "stunden": 1}))
 pruefe("Fremden Eintrag an sich ziehen/ändern", False, s)
 s, a = ruf(EMP, "PATCH", "baustellen/b1/fotos/neu", felder({"url": "y"}))
-pruefe("Foto hochladen", False, s)
+pruefe("Foto hochladen (zugewiesen)", True, s, str(a)[:120])
+s, a = ruf(EMP2, "PATCH", "baustellen/b1/fotos/neu9", felder({"url": "y"}))
+pruefe("Foto hochladen (NICHT zugewiesen)", False, s)
 s, a = ruf(EMP, "PATCH", "baustellen/b1", felder({"status": "Fertig"}), "?updateMask.fieldPaths=status")
 pruefe("Baustelle ändern", False, s)
 get_(EMP, "personen/pSeba", "Registrierung/eigene Person lesen (E-Mail passt)", True)

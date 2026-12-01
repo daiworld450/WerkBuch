@@ -81,9 +81,9 @@ const webDatumStil = {
 
 // nurInhaber: true = Kachel erscheint für den Mitarbeiter gar nicht.
 const EINSTIEGE = [
-  { key: "Fotos", symbol: "📷", titel: "Fotos", text: "Bilder nach Bauphase sortiert", nurInhaber: true },
-  { key: "Visualisierung", symbol: "🎨", titel: "Entwurf", text: "Foto aufnehmen, fertiges Bad zeigen", nurInhaber: true },
-  { key: "Masse", symbol: "📐", titel: "Maße & Flächen", text: "Raummaße und automatische Flächenberechnung", nurInhaber: true },
+  { key: "Fotos", symbol: "📷", titel: "Fotos", text: "Bilder nach Bauphase sortiert" },
+  { key: "Visualisierung", symbol: "🎨", titel: "Entwurf", text: "Foto aufnehmen, fertiges Bad zeigen" },
+  { key: "Masse", symbol: "📐", titel: "Maße & Flächen", text: "Raummaße und automatische Flächenberechnung" },
   { key: "Material", symbol: "🧱", titel: "Material", text: "Fliesen, Boden, Sanitär", nurInhaber: true },
   { key: "Stunden", symbol: "⏱", titel: "Stunden", text: "Wer wann wie lange gearbeitet hat" },
   { key: "Kosten", symbol: "🧾", titel: "Kosten", text: "Fahrt, Werkzeug, Fremdleistung", nurInhaber: true },
