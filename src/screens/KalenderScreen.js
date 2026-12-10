@@ -339,9 +339,8 @@ export default function KalenderScreen({ navigation }) {
 
   const zelleBreit = gitterBreite > 0 && gitterBreite / 7 >= ZELLE_BREIT_AB;
 
-  // Ein Streifen im Monatsraster (Termin) bzw. ein umrandeter Balken
-  // (Baustellen-Zeitraum) — bewusst unterschiedlich, damit man sie auf den
-  // ersten Blick auseinanderhält.
+  // Ein Streifen im Monatsraster: Termin (Farbe nach Art) bzw. roter Balken
+  // „Baustelle läuft“ (Baustellen-Zeitraum).
   function streifen(eintrag, i) {
     if (eintrag.typ === "baustelle") {
       return (
@@ -770,13 +769,12 @@ const styles = StyleSheet.create({
   zelleZahlHeute: { color: farben.rot },
   streifen: { height: 6, borderRadius: 3, marginBottom: 2, justifyContent: "center" },
   streifenBreit: { height: 15, paddingHorizontal: 4 },
+  // Baustelle läuft: ausgefüllt in der Markenfarbe Rot (vorher grau umrandet; Wunsch des Inhabers 10.12.2026).
   streifenBaustelle: {
-    backgroundColor: "rgba(255,255,255,.07)",
-    borderWidth: 1,
-    borderColor: "rgba(255,255,255,.32)",
+    backgroundColor: farben.rot,
   },
   streifenText: { ...schrift.body, fontSize: 10, color: farben.text },
-  streifenTextBaustelle: { ...schrift.body, fontSize: 10, color: farben.textWeich },
+  streifenTextBaustelle: { ...schrift.body, fontSize: 10, color: farben.text },
   mehr: { ...schrift.body, fontSize: 10, color: farben.textMatt, marginTop: 1 },
 
   // ---------------------------------------------------- Wochenansicht
@@ -824,7 +822,7 @@ const styles = StyleSheet.create({
 
   // ------------------------------------------------------- Terminkarte
   tKarte: { marginBottom: 12, padding: 16 },
-  baustelleKarte: { borderColor: "rgba(255,255,255,.32)" },
+  baustelleKarte: { borderColor: farben.rot },
   gedimmt: { opacity: 0.55 },
   tReihe: { flexDirection: "row", gap: 12 },
   tFarbe: { width: 5, borderRadius: radius.pille, alignSelf: "stretch" },
