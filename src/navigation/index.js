@@ -25,6 +25,7 @@ import TermineScreen from "../screens/TermineScreen";
 import TerminScreen from "../screens/TerminScreen";
 import KalenderScreen from "../screens/KalenderScreen";
 import DokumenteScreen from "../screens/DokumenteScreen";
+import ArbeitsunterlagenScreen from "../screens/ArbeitsunterlagenScreen";
 import StundenScreen from "../screens/StundenScreen";
 import KostenScreen from "../screens/KostenScreen";
 import KalkulationScreen from "../screens/KalkulationScreen";
@@ -160,6 +161,11 @@ export default function Navigation() {
               name="Dokumente"
               component={DokumenteScreen}
               options={{ title: "Dokumente" }}
+            />
+            <Stack.Screen
+              name="Arbeitsunterlagen"
+              component={ArbeitsunterlagenScreen}
+              options={{ title: "Arbeitsauftrag" }}
             />
             <Stack.Screen
               name="Kalender"

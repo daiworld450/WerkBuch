@@ -96,6 +96,9 @@ const EINSTIEGE = [
   // handwerkerId an den Inhaber gebunden — der Mitarbeiter kann sie nicht
   // lesen, deshalb bekommt er die Kachel auch nicht.
   { key: "Termine", symbol: "📅", titel: "Termine", text: "Zeitplan der Sanierung", nurInhaber: true },
+  // Arbeitsauftrag und Abnahme (ohne Preise): auch für zugewiesene Mitarbeiter,
+  // deshalb eigene Sammlung "arbeitsunterlagen" statt "dokumente".
+  { key: "Arbeitsunterlagen", symbol: "📋", titel: "Arbeitsauftrag", text: "Arbeitsauftrag und Abnahme zur Baustelle" },
   { key: "Dokumente", symbol: "📎", titel: "Dokumente", text: "Beliebige Dateien: Rechnungen, Kalkulationen, Pläne", nurInhaber: true },
   { key: "Bericht", symbol: "📘", titel: "Projektbericht", text: "Die ganze Sanierung als PDF für den Kunden", nurInhaber: true },
 ];
